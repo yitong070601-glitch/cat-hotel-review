@@ -19,9 +19,14 @@ REVIEW = (
     "One star. The food arrives whenever the staff feels like it, the bed is mine, and housekeeping keeps vacuuming my sunspot. I would leave — but I live here."
 )
 
+# The gate counts every character: guard the line so a later typo cannot
+# silently change its length.
+EXPECTED_LEN = 155
+
 
 def review_text() -> str:
     """The entry line, fixed text."""
+    assert len(REVIEW) == EXPECTED_LEN, "entry line must stay 155 characters"
     return REVIEW
 
 
